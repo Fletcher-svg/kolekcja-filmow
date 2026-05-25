@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="keywords" content="kino, film, ocena, komentarzy" />
+    <title>Kolekcja Filmów</title>
+    <link rel="icon" type="image/x-icon" href="icon.png" />
+
+    <!-- inoka dla pasku ikon -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body style="background-image: url(image.jpg)">
+    <div class="kontener-glowny">
+      <!-- Pasek nav -->
+      <nav class="pasek-nawigacyjny">
+        <a href="https://tiermaker.com/create/top-50-filmow--18816332" class="odnosnik-nawigacyjny"
+          ><i class="fas fa-film"></i> Tier list </a
+        >
+        <a href="index.html" class="odnosnik-nawigacyjny aktywny"
+          ><i class="fas fa-film"></i> Kolekcja</a
+        >
+
+        <a href="premiera-filmowa.html" class="odnosnik-nawigacyjny"
+          ><i class="fas fa-ticket-alt"></i> Premiery</a
+        >
+
+        <a href="kontakty.html" class="odnosnik-nawigacyjny"
+          ><i class="fas fa-envelope"></i> Kontakt</a
+        >
+
+        <a href="kolekcja-filmow-en.html" class="odnosnik-jenzyka"
+          ><i>EN</i>
+        </a>
+
+        <div class="narzedzia-a11y">
+          <button
+            id="przycisk-kontrast"
+            class="przycisk-a11y"
+            title="Wysoki kontrast"
+          >
+            <i class="fas fa-low-vision"></i>
+          </button>
+          <button
+            id="przycisk-czcionka-mniej"
+            class="przycisk-a11y"
+            title="Zmniejsz czcionkę"
+          >
+            A-
+          </button>
+          <button
+            id="przycisk-czcionka-wiecej"
+            class="przycisk-a11y"
+            title="Zwiększ czcionkę"
+          >
+            A+
+          </button>
+        </div>
+      </nav>
+
+      <header class="naglowek-strony">
+        <h1>Moja Kolekcja Filmów</h1>
+
+        <p class="podtytul">
+          Dodawaj, oceniaj i zarządzaj swoimi ulubionymi filmami
+        </p>
+      </header>
+
+      <div class="tresc-glowna">
+        <!-- Dodowanie filmu -->
+        <section class="sekcja-formularza" id="sekcja-formularza-filmu">
+          <h2 id="tytul-formularza">Dodaj nowy film</h2>
+
+          <form id="formularz-filmu">
+            <div class="pole-formularza">
+              <label for="tytul">Tytuł filmu</label>
+              <input type="text" id="tytul" required />
+            </div>
+
+            <div class="pole-formularza">
+              <label for="rok">Rok produkcji</label>
+              <input type="number" id="rok" min="1900" max="2030" required />
+            </div>
+
+            <div class="pole-formularza">
+              <label for="gatunek">Gatunek</label>
+              <select id="gatunek" required>
+                <option value="">Wybierz gatunek</option>
+                <option value="Akcja">Akcja</option>
+                <option value="Komedia">Komedia</option>
+                <option value="Dramat">Dramat</option>
+                <option value="Horror">Horror</option>
+                <option value="Sci-Fi">Sci-Fi</option>
+                <option value="Thriller">Thriller</option>
+                <option value="Romans">Romans</option>
+                <option value="Animacja">Animacja</option>
+                <option value="Dokument">Dokument</option>
+                <option value="Inny">Inny</option>
+              </select>
+            </div>
+
+            <!-- dla w pisanie tekstu -->
+            <div class="pole-formularza">
+              <label for="opis">Opis</label>
+              <textarea id="opis"></textarea>
+            </div>
+
+            <div class="pole-formularza">
+              <label>Ocena</label>
+              <div class="kontener-oceny" id="kontener-oceny">
+                <span class="gwiazdka" data-value="1">★</span>
+                <span class="gwiazdka" data-value="2">★</span>
+                <span class="gwiazdka" data-value="3">★</span>
+                <span class="gwiazdka" data-value="4">★</span>
+                <span class="gwiazdka" data-value="5">★</span>
+              </div>
+              <!-- Dla dzilanie gwiazdek aktywne -->
+              <input type="hidden" id="ocena" value="0" />
+            </div>
+
+            <div class="pole-formularza">
+              <label for="plakat">URL plakatu </label>
+              <!-- poster -->
+              <input
+                type="url"
+                id="plakat"
+                placeholder="https://example.com/poster.jpg"
+              />
+            </div>
+
+            <button type="submit" class="przycisk" id="przycisk-wyslij">
+              Dodaj film
+            </button>
+            <button
+              type="button"
+              class="przycisk"
+              id="przycisk-anuluj"
+              style="display: none; margin-top: 10px; background-color: #6c757d"
+            >
+              Anuluj edycję
+            </button>
+          </form>
+        </section>
+
+        <!-- Sekcja filmów -->
+        <section class="sekcja-filmow">
+          <h2>Moje filmy</h2>
+
+          <!-- szukanie i sortowanie -->
+          <div class="kontener-sterowania">
+            <div class="kontener-wyszukiwania">
+              <input
+                type="text"
+                id="wyszukiwanie"
+                placeholder="Wyszukaj film..."
+              />
+            </div>
+
+            <div class="kontener-sortowania">
+              <label for="sortuj-wg">Sortuj wg:</label>
+              <!-- lista  -->
+              <select id="sortuj-wg">
+                <option value="id">Domyślnie (Najnowsze)</option>
+                <option value="title-asc">Tytuł (A-Z)</option>
+                <option value="title-desc">Tytuł (Z-A)</option>
+                <option value="year-desc">Rok (Najnowsze)</option>
+                <option value="year-asc">Rok (Najstarsze)</option>
+                <option value="rating-desc">Ocena (Najwyższa)</option>
+                <option value="rating-asc">Ocena (Najniższa)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Sekcja komentarzy  -->
+          <div id="modal-komentarzy" class="modal" style="display: none">
+            <div class="modal-zawartosc">
+              <div class="modal-naglowek">
+                <h2 id="tytul-filmu-komentarze">Komentarze do filmu</h2>
+                <button class="zamknij-modal">&times;</button>
+              </div>
+              <div class="modal-cialo">
+                <!-- Formularz dodawania komentarza -->
+                <div class="formularz-komentarza">
+                  <h3>Dodaj komentarz</h3>
+                  <div class="pole-formularza">
+                    <label for="autor-komentarza">Twoje imię</label>
+                    <input type="text" id="autor-komentarza" required />
+                  </div>
+                  <div class="pole-formularza">
+                    <label for="tresc-komentarza">Komentarz</label>
+                    <textarea
+                      id="tresc-komentarza"
+                      rows="4"
+                      required
+                    ></textarea>
+                  </div>
+                  <button
+                    type="button"
+                    class="przycisk"
+                    id="przycisk-dodaj-komentarz"
+                  >
+                    Dodaj komentarz
+                  </button>
+                </div>
+
+                <!-- Lista komentarzy -->
+                <div class="lista-komentarzy" id="lista-komentarzy">
+                  
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Nie ma filmow -->
+          <div class="lista-filmow" id="lista-filmow">
+            <div class="komunikat-pusty" id="komunikat-pusty">
+              Nie masz jeszcze żadnych filmów w kolekcji. Dodaj pierwszy film!
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+ 
+
+    <script src="script.js"></script>
+  </body>
+</html>

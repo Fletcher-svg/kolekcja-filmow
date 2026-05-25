@@ -1,0 +1,656 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #363432;       
+    color: #e6e6e6;                   
+}
+
+/* glowny kontener */
+.kontener-glowny {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* naglowek na gorze strony */
+.naglowek-strony {
+    text-align: center;
+    padding: 30px 0;
+    background-color: #244146;
+    border-radius: 10px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.naglowek-strony h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    color: #EF6024;                   
+}
+
+.podtytul {
+    font-size: 1.2rem;
+    color: #90A19D;                   
+}
+
+
+/* dwie kolumny na glowna tresc */
+.tresc-glowna {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+
+/* formularz do dodawania filmow */
+.sekcja-formularza {
+    flex: 1;
+    min-width: 300px;
+    background-color: #196774; /* ciemny morski */
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.pole-formularza {
+    margin-bottom: 20px;
+}
+
+.pole-formularza label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #90A19D;                   
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 5px;
+    background-color: #363432;        
+    color: #e6e6e6;
+    font-size: 1rem;
+}
+
+textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+
+/* gwiazdki do oceniania */
+.kontener-oceny {
+    display: flex;
+    gap: 5px;
+    margin-top: 10px;
+}
+
+.gwiazdka {
+    font-size: 24px;
+    color: #555;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.gwiazdka.aktywna {
+    color: #F0941F;                  
+}
+
+
+/* wszystkie przyciski i ich kolory */
+.przycisk {
+    background-color: #EF6024;        
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: background-color 0.3s;
+    width: 100%;
+}
+
+.przycisk:hover { background-color: #d14e20; }
+
+.przycisk-edytuj { background-color: #F0941F; }
+.przycisk-edytuj:hover { background-color: #d67f1a; }
+
+.przycisk-usun { background-color: #e74c3c; }
+.przycisk-usun:hover { background-color: #c0392b; }
+
+
+/* sekcja z lista filmow i siatka grid */
+.sekcja-filmow {
+    flex: 2;
+    min-width: 300px;
+    background-color: #196774;        
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.lista-filmow {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.karta-filmu {
+    background-color: #363432;      
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s;
+}
+
+.karta-filmu:hover {
+    transform: translateY(-5px);
+}
+
+.plakat-filmu {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+}
+
+.info-filmu { padding: 15px; }
+
+.tytul-filmu {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: #EF6024;                  
+}
+
+.rok-filmu {
+    color: #90A19D;                  
+    margin-bottom: 8px;
+}
+
+.opis-filmu {
+    margin-bottom: 15px;
+    font-size: 0.9rem;
+    color: #ccc;
+}
+
+.ocena-filmu {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.akcje-filmu {
+    display: flex;
+    gap: 10px;
+}
+
+.akcje-filmu button {
+    flex: 1;
+    padding: 8px;
+    font-size: 0.9rem;
+}
+
+
+/* info jak baza jest pusta */
+.komunikat-pusty {
+    text-align: center;
+    padding: 30px;
+    color: #90A19D;
+    font-style: italic;
+}
+
+
+/* wyszukiwarka i sortowanie obok siebie */
+.kontener-sterowania {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 20px;
+    align-items: flex-end;
+}
+
+.kontener-wyszukiwania { flex: 2; }
+
+.kontener-sortowania {
+    flex: 1;
+    min-width: 150px;
+}
+
+.kontener-sortowania label {
+    margin-bottom: 5px;
+    font-size: 0.9rem;
+}
+
+
+/* menu nawigacyjne na gorze */
+.pasek-nawigacyjny {
+    display: flex;
+    justify-content: center;
+    background-color: #363432;       
+    padding: 15px 0;
+    border-radius: 10px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.odnosnik-nawigacyjny {
+    color: #90A19D;                   
+    text-decoration: none;
+    padding: 10px 20px;
+    font-weight: 600;
+    border-radius: 5px;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 1rem;
+}
+
+.odnosnik-nawigacyjny:hover,
+.odnosnik-nawigacyjny.aktywny {
+    background-color: #EF6024;      
+    color: white;
+}
+
+/* zmiana jezyka, poprawic ten czerwony pozniej */
+.odnosnik-jenzyka {
+    color: #90A19D;                   
+    text-decoration: none;
+    padding: 10px 20px;
+    font-weight: 600;
+    border-radius: 5px;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 1rem;
+}
+
+.odnosnik-jenzyka:hover,
+.odnosnik-jenzyka.aktywny {
+    background-color: #ef2424;        
+    color: white;
+}
+
+
+/* ulatwienia dostepu przyciski a11y */
+.narzedzia-a11y {
+    display: flex;
+    gap: 5px;
+    margin-left: 20px; 
+}
+
+.przycisk-a11y {
+    background-color: #196774; 
+    color: #90A19D;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;   
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.przycisk-a11y:hover {
+    background-color: #F0941F; 
+    color: white;
+}
+
+.przycisk-a11y.aktywny-a11y {
+    background-color: #EF6024; 
+    color: white;
+}
+
+
+/* tryb wysokiego kontrastu - wszystko na czarno i zolto */
+.wysoki-kontrast body {
+    background-color: black !important;
+    color: yellow !important;
+}
+
+.wysoki-kontrast .kontener-glowny {
+    background-color: black !important;
+}
+
+/* nadpisywanie tła dla sekcji w trybie kontrastu */
+.wysoki-kontrast .pasek-nawigacyjny,
+.wysoki-kontrast .sekcja-kontaktu,
+.wysoki-kontrast .sekcja-formularza,
+.wysoki-kontrast .sekcja-filmow,
+.wysoki-kontrast .karta-filmu,
+.wysoki-kontrast .naglowek-strony,
+.wysoki-kontrast .przycisk-a11y {
+    background-color: black !important;
+    color: yellow !important;
+    border-color: yellow !important;
+    box-shadow: none !important; 
+    border: 1px solid yellow !important;
+}
+
+.wysoki-kontrast .naglowek-strony {
+    background-color: black !important;
+    color: yellow !important;
+}
+
+.wysoki-kontrast .pozycja-kontaktu  {
+    background-color: black !important;
+    color: yellow !important;
+}
+
+.wysoki-kontrast .formularz-kontaktowy {
+    border-color: yellow !important;
+    box-shadow: none !important; 
+    border: 1px solid yellow !important;
+}
+
+.wysoki-kontrast .info-kontaktowe  {
+    border-color: yellow !important;
+    box-shadow: none !important; 
+    border: 1px solid yellow !important;
+}
+
+.wysoki-kontrast .karta-premiery,
+.wysoki-kontrast .info-premiery {
+    background-color: black !important;
+    color: yellow !important;
+    border-color: yellow !important;
+    box-shadow: none !important; 
+    border: 1px solid yellow !important;
+}
+
+/* teksty musza byc zolte w kontrascie */
+.wysoki-kontrast h1,
+.wysoki-kontrast h2,
+.wysoki-kontrast h3,
+.wysoki-kontrast .tytul-filmu,
+.wysoki-kontrast .podtytul,
+.wysoki-kontrast .rok-filmu,
+.wysoki-kontrast .opis-filmu,
+.wysoki-kontrast .pole-formularza label {
+    color: yellow !important;
+}
+
+.wysoki-kontrast input,
+.wysoki-kontrast textarea,
+.wysoki-kontrast select {
+    background-color: black !important;
+    color: yellow !important;
+    border: 2px solid yellow !important;
+}
+
+.wysoki-kontrast .gwiazdka,
+.wysoki-kontrast .gwiazdka.aktywna {
+    color: yellow !important;
+}
+
+.wysoki-kontrast .przycisk,
+.wysoki-kontrast .akcje-filmu button,
+.wysoki-kontrast .odnosnik-nawigacyjny,
+.wysoki-kontrast .odnosnik-jenzyka {
+    background-color: black !important;
+    color: yellow !important;
+    border: 2px solid yellow !important;
+}
+
+.wysoki-kontrast .odnosnik-nawigacyjny.aktywny,
+.wysoki-kontrast .przycisk:hover,
+.wysoki-kontrast .akcje-filmu button:hover {
+    background-color: yellow !important; 
+    color: black !important;
+}
+
+
+/* nowe premiery kinowe */
+.sekcja-premier {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 25px;
+}
+
+.karta-premiery {
+    background-color: #363432;        
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s;
+}
+
+.karta-premiery:hover {
+    transform: translateY(-8px);
+}
+
+.plakat-premiery {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+}
+
+.info-premiery { padding: 20px; }
+
+.info-premiery h3 {
+    color: #EF6024;                 
+    margin-bottom: 12px;
+    font-size: 1.3rem;
+}
+
+.opis-premiery {
+    margin: 15px 0;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.cena-biletu {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+
+/* sekcja kontaktowa z formularzem */
+.sekcja-kontaktu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+.info-kontaktowe {
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    flex: 1;
+    min-width: 300px;
+    padding: 25px;
+}
+
+.pozycja-kontaktu {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+    padding: 10px;
+    border-radius: 8px;
+}
+
+.pozycja-kontaktu i {
+    font-size: 1.5rem;
+    color: #EF6024;                  
+    width: 40px;
+    text-align: center;
+}
+
+.pozycja-kontaktu h3 {
+    margin: 0 0 5px 0;
+    color: #EF6024;
+}
+
+.pozycja-kontaktu p {
+    margin: 0;
+    color: #ccc;
+}
+
+.formularz-kontaktowy {
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    flex: 1;
+    min-width: 300px;
+    padding: 25px;
+}
+
+.formularz-kontaktowy h2 {
+    margin-bottom: 20px;
+    color: #EF6024;
+}
+
+
+/* okienko modal i sekcja komentarzy pod filmem */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-zawartosc {
+    background-color: #196774;
+    border-radius: 10px;
+    width: 90%;
+    max-width: 600px;
+    max-height: 80vh;
+    overflow-y: auto;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+.modal-naglowek {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    border-bottom: 1px solid #363432;
+    background-color: #244146;
+    border-radius: 10px 10px 0 0;
+}
+
+.modal-naglowek h2 {
+    color: #EF6024;
+    margin: 0;
+}
+
+.zamknij-modal {
+    background: none;
+    border: none;
+    font-size: 2rem;
+    color: #90A19D;
+    cursor: pointer;
+    padding: 0;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.zamknij-modal:hover { color: #EF6024; }
+
+.modal-cialo { padding: 20px; }
+
+.formularz-komentarza {
+    background-color: #363432;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.formularz-komentarza h3 {
+    color: #F0941F;
+    margin-bottom: 15px;
+}
+
+.komentarz {
+    background-color: #363432;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    border-left: 4px solid #EF6024;
+}
+
+.naglowek-komentarza {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.autor-komentarza {
+    font-weight: bold;
+    color: #F0941F;
+}
+
+.data-komentarza {
+    color: #90A19D;
+    font-size: 0.9rem;
+}
+
+.tresc-komentarza {
+    color: #e6e6e6;
+    line-height: 1.5;
+}
+
+.przycisk-komentarze {
+    background-color: #F0941F;
+    margin-top: 10px;
+}
+
+.przycisk-komentarze:hover { background-color: #d67f1a; }
+
+/* wysoki kontrast dla komentarzy w modalu */
+.wysoki-kontrast .modal-zawartosc,
+.wysoki-kontrast .formularz-komentarza,
+.wysoki-kontrast .komentarz {
+    background-color: black !important;
+    border: 2px solid yellow !important;
+}
+
+.wysoki-kontrast .komentarz {
+    border-left: 4px solid yellow !important;
+}
+
+
+/* media queries pod telefony */
+@media (max-width: 768px) {
+    .tresc-glowna {
+        flex-direction: column;
+    }
+    
+    .lista-filmow {
+        grid-template-columns: 1fr;
+    }
+
+    .kontener-sterowania {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .pasek-nawigacyjny {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .odnosnik-nawigacyjny {
+        width: 80%;
+        justify-content: center;
+    }
+}

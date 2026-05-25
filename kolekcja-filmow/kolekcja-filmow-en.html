@@ -1,0 +1,219 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="keywords" content="cinema, movie, rating, reviews" />
+    <title>Movie Collection </title>
+    <link rel="icon" type="image/x-icon" href="icon.png" />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body style="background-image: url(image.jpg)">
+    <div class="kontener-glowny">
+      <nav class="pasek-nawigacyjny">
+        <a href="https://tiermaker.com/create/top-50-filmow--18816332" class="odnosnik-nawigacyjny"
+          ><i class="fas fa-film"></i> Tier list </a
+        >
+        <a href="kolekcja-filmow-en.html" class="odnosnik-nawigacyjny"
+          ><i class="fas fa-film"></i> Collection</a
+        >
+
+        <a href="premiera-filmowa-en.html" class="odnosnik-nawigacyjny"
+          ><i class="fas fa-ticket-alt"></i> Premieres</a
+        >
+
+        <a href="kontakty-en.html" class="odnosnik-nawigacyjny"
+          ><i class="fas fa-envelope"></i> Contact</a
+        >
+
+        <a href="index.html" class="odnosnik-jenzyka active"
+          ><i>PL</i>
+        </a>
+
+        <div class="narzedzia-a11y">
+          <button
+            id="przycisk-kontrast"
+            class="przycisk-a11y"
+            title="High contrast"
+          >
+            <i class="fas fa-low-vision"></i>
+          </button>
+          <button
+            id="przycisk-czcionka-mniej"
+            class="przycisk-a11y"
+            title="Decrease font size"
+          >
+            A-
+          </button>
+          <button
+            id="przycisk-czcionka-wiecej"
+            class="przycisk-a11y"
+            title="Increase font size"
+          >
+            A+
+          </button>
+        </div>
+      </nav>
+
+      <header class="naglowek-strony">
+        <h1>My Movie Collection</h1>
+
+        <p class="podtytul">
+          Add, rate and manage your favorite movies
+        </p>
+      </header>
+
+      <div class="tresc-glowna">
+        <section class="sekcja-formularza" id="sekcja-formularza-filmu">
+          <h2 id="tytul-formularza">Add new movie</h2>
+
+          <form id="formularz-filmu">
+            <div class="pole-formularza">
+              <label for="tytul">Movie title</label>
+              <input type="text" id="tytul" required />
+            </div>
+
+            <div class="pole-formularza">
+              <label for="rok">Production year</label>
+              <input type="number" id="rok" min="1900" max="2030" required />
+            </div>
+
+            <div class="pole-formularza">
+              <label for="gatunek">Genre</label>
+              <select id="gatunek" required>
+                <option value="">Select genre</option>
+                <option value="Action">Action</option>
+                <option value="Comedy">Comedy</option>
+                <option value="Drama">Drama</option>
+                <option value="Horror">Horror</option>
+                <option value="Sci-Fi">Sci-Fi</option>
+                <option value="Thriller">Thriller</option>
+                <option value="Romance">Romance</option>
+                <option value="Animation">Animation</option>
+                <option value="Documentary">Documentary</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+
+            <div class="pole-formularza">
+              <label for="opis">Description</label>
+              <textarea id="opis"></textarea>
+            </div>
+
+            <div class="pole-formularza">
+              <label>Rating</label>
+              <div class="kontener-oceny" id="kontener-oceny">
+                <span class="gwiazdka" data-value="1">★</span>
+                <span class="gwiazdka" data-value="2">★</span>
+                <span class="gwiazdka" data-value="3">★</span>
+                <span class="gwiazdka" data-value="4">★</span>
+                <span class="gwiazdka" data-value="5">★</span>
+              </div>
+              <input type="hidden" id="ocena" value="0" />
+            </div>
+
+            <div class="pole-formularza">
+              <label for="plakat">Poster URL</label>
+              <input
+                type="url"
+                id="plakat"
+                placeholder="https://example.com/poster.jpg"
+              />
+            </div>
+
+            <button type="submit" class="przycisk" id="przycisk-wyslij">
+              Add movie
+            </button>
+            <button
+              type="button"
+              class="przycisk"
+              id="przycisk-anuluj"
+              style="display: none; margin-top: 10px; background-color: #6c757d"
+            >
+              Cancel edit
+            </button>
+          </form>
+        </section>
+
+        <section class="sekcja-filmow">
+          <h2>My movies</h2>
+
+          <div class="kontener-sterowania">
+            <div class="kontener-wyszukiwania">
+              <input
+                type="text"
+                id="wyszukiwanie"
+                placeholder="Search movie..."
+              />
+            </div>
+
+            <div class="kontener-sortowania">
+              <label for="sortuj-wg">Sort by:</label>
+              <select id="sortuj-wg">
+                <option value="id">Default (Newest)</option>
+                <option value="title-asc">Title (A-Z)</option>
+                <option value="title-desc">Title (Z-A)</option>
+                <option value="year-desc">Year (Newest)</option>
+                <option value="year-asc">Year (Oldest)</option>
+                <option value="rating-desc">Rating (Highest)</option>
+                <option value="rating-asc">Rating (Lowest)</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="modal-komentarzy" class="modal" style="display: none">
+            <div class="modal-zawartosc">
+              <div class="modal-naglowek">
+                <h2 id="tytul-filmu-komentarze">Movie comments</h2>
+                <button class="zamknij-modal">&times;</button>
+              </div>
+              <div class="modal-cialo">
+                <div class="formularz-komentarza">
+                  <h3>Add comment</h3>
+                  <div class="pole-formularza">
+                    <label for="autor-komentarza">Your name</label>
+                    <input type="text" id="autor-komentarza" required />
+                  </div>
+                  <div class="pole-formularza">
+                    <label for="tresc-komentarza">Comment</label>
+                    <textarea
+                      id="tresc-komentarza"
+                      rows="4"
+                      required
+                    ></textarea>
+                  </div>
+                  <button
+                    type="button"
+                    class="przycisk"
+                    id="przycisk-dodaj-komentarz"
+                  >
+                    Add comment
+                  </button>
+                </div>
+
+                <div class="lista-komentarzy" id="lista-komentarzy">
+                  
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lista-filmow" id="lista-filmow">
+            <div class="komunikat-pusty" id="komunikat-pusty">
+              You don't have any movies in your collection yet. Add your first movie!
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
